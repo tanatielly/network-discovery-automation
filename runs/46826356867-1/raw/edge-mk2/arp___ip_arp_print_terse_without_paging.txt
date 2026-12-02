@@ -1,0 +1,2 @@
+0 DC address=172.31.255.29 mac-address=FE:05:C1:27:01:E5 interface=ether1 published=no status=reachable
+1 DC address=10.255.0.1 mac-address=0C:00:46:95:11:02 interface=ether3 published=no status=stale
