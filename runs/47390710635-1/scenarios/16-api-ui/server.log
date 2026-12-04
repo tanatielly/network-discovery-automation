@@ -1,0 +1,909 @@
+Interface web em http://127.0.0.1:8765  (API em /docs)
+INFO:     Started server process [26990]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52348 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52354 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52370 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52374 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52378 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52390 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52400 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52416 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52418 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52426 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52434 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52446 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52452 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52462 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52478 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52494 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52508 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52524 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52538 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52546 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52556 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52568 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52576 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52582 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52594 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52606 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52612 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52628 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52630 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52632 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52644 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52656 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52658 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52672 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52686 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52690 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52692 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52702 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52708 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52712 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52716 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52720 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52724 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52726 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52734 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52744 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52756 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52760 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52772 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52786 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52788 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52798 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52812 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52824 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52834 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52840 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52856 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52870 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52872 - "GET /api/health HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 420, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py", line 1229, in __call__
+    await self._native_telemetry(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 332, in __call__
+    logger=_logs.get_logger(
+           ^^^^^^^^^^^^^^^^^
+TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+INFO:     127.0.0.1:52888 - "POST /api/credentials HTTP/1.1" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [26990]

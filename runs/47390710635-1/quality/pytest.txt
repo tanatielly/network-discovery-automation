@@ -1,0 +1,786 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFFF.................................................................... [ 79%]
+..................s                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_api_demo_flow ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_api_demo_flow0')
+
+    def test_api_demo_flow(tmp_path):
+        app = create_app(tmp_path)
+        with TestClient(app) as client:
+>           assert client.get("/api/health").json()["status"] == "ok"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1053: in get
+    return self.request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:419: in handle_request
+    stack.close()
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x7f30a72de2a0>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x7f30a72d87d0>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'GET', 'path': '/api/health', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x7f30a5f24040>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x7f30a5f24220>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:332: TypeError
+__________________ test_api_validation_and_no_secrets_stored ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_api_validation_and_no_sec0')
+
+    def test_api_validation_and_no_secrets_stored(tmp_path):
+        app = create_app(tmp_path)
+        with TestClient(app) as client:
+>           assert client.post("/api/discoveries", json={"seeds": []}).status_code == 422
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:419: in handle_request
+    stack.close()
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x7f30a5f57dd0>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x7f30a5f56f90>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/discoveries', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x7f30a5fb58a0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x7f30a5fb53a0>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:332: TypeError
+________________________________ test_api_token ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_api_token0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f30a5fbb950>
+
+    def test_api_token(tmp_path, monkeypatch):
+        monkeypatch.setenv("NETTOPO_API_TOKEN", "abc")
+        app = create_app(tmp_path)
+        with TestClient(app) as client:
+>           assert client.get("/api/discoveries").status_code == 401
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1053: in get
+    return self.request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:419: in handle_request
+    stack.close()
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x7f30a5a78b90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x7f30a5a7b230>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'GET', 'path': '/api/discoveries', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x7f30a5ac7f60>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x7f30a5ae0400>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:332: TypeError
+____________________ test_api_credentials_memory_and_verify ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_api_credentials_memory_an0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f30a5adc7a0>
+
+    def test_api_credentials_memory_and_verify(tmp_path, monkeypatch):
+        monkeypatch.setenv("NETTOPO_VAULT_BACKEND", "arquivo")
+        monkeypatch.setenv("NETTOPO_VAULT_PASSWORD", "senha-teste")
+        app = create_app(tmp_path)
+        with TestClient(app) as client:
+>           r = client.post("/api/credentials", json={"name": "snmp-lab", "type": "snmp", "community": "segredo-xyz"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:419: in handle_request
+    stack.close()
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x7f30a5adea50>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x7f30a5fad310>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/credentials', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x7f30a5aeea20>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x7f30a5aeede0>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:332: TypeError
+=============================== warnings summary ===============================
+../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss  Cover
+--------------------------------------------------------------
+src/nettopo/__init__.py                        1      0   100%
+src/nettopo/__main__.py                        3      3     0%
+src/nettopo/api/__init__.py                    0      0   100%
+src/nettopo/api/app.py                       228    132    42%
+src/nettopo/api/store.py                      74     34    54%
+src/nettopo/cli.py                           227    227     0%
+src/nettopo/collectors/__init__.py             0      0   100%
+src/nettopo/collectors/base.py                24      1    96%
+src/nettopo/collectors/netconf.py            264    162    39%
+src/nettopo/collectors/orchestrator.py       188     49    74%
+src/nettopo/collectors/rest.py               433    286    34%
+src/nettopo/collectors/simulated.py          120      3    98%
+src/nettopo/collectors/snmp.py               401     86    79%
+src/nettopo/collectors/ssh.py                208    139    33%
+src/nettopo/config.py                        138      7    95%
+src/nettopo/discovery/__init__.py              0      0   100%
+src/nettopo/discovery/engine.py              212     22    90%
+src/nettopo/discovery/fingerprint.py          56     23    59%
+src/nettopo/discovery/identity.py            133     32    76%
+src/nettopo/discovery/scope.py                93     15    84%
+src/nettopo/discovery/sweep.py                51      7    86%
+src/nettopo/inventory/__init__.py              0      0   100%
+src/nettopo/inventory/revalidate.py          109      6    94%
+src/nettopo/inventory/store.py               239     21    91%
+src/nettopo/models.py                        150      8    95%
+src/nettopo/output/__init__.py                27      1    96%
+src/nettopo/output/drawio.py                  89      2    98%
+src/nettopo/output/excel.py                   77      1    99%
+src/nettopo/output/graphdata.py               24      0   100%
+src/nettopo/output/html.py                    21      0   100%
+src/nettopo/output/icons.py                   46      0   100%
+src/nettopo/output/markdown.py                92      4    96%
+src/nettopo/ratelimit.py                     164      6    96%
+src/nettopo/topology/__init__.py               0      0   100%
+src/nettopo/topology/builder.py              246     27    89%
+src/nettopo/topology/diff.py                  27      0   100%
+src/nettopo/topology/enrich.py               131     23    82%
+src/nettopo/topology/layout.py                45      1    98%
+src/nettopo/topology/roles.py                111      6    95%
+src/nettopo/utils.py                         197     35    82%
+src/nettopo/vault.py                         137     21    85%
+src/nettopo/vendors/__init__.py                2      0   100%
+src/nettopo/vendors/parsers/__init__.py       42      5    88%
+src/nettopo/vendors/parsers/frr.py            40      8    80%
+src/nettopo/vendors/parsers/generic.py       165     35    79%
+src/nettopo/vendors/parsers/linux.py          85     37    56%
+src/nettopo/vendors/parsers/mikrotik.py      112     19    83%
+src/nettopo/vendors/parsers/normalize.py     237     76    68%
+src/nettopo/vendors/parsers/srlinux.py        46     38    17%
+src/nettopo/vendors/registry.py              109     19    83%
+--------------------------------------------------------------
+TOTAL                                       5624   1627    71%
+Coverage JSON written to file lab-results/quality/coverage.json
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_api_demo_flow - TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+FAILED tests/test_api.py::test_api_validation_and_no_secrets_stored - TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+FAILED tests/test_api.py::test_api_token - TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+FAILED tests/test_api.py::test_api_credentials_memory_and_verify - TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+4 failed, 86 passed, 1 skipped, 2 warnings in 42.20s

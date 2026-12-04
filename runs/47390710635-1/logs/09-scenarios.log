@@ -1,0 +1,17 @@
+[01-semente-unica] ok em 30.7s
+[02-varredura] ok em 31.3s
+[03-memoria] ok em 3.3s
+[04-ssh] ok em 17.3s
+[05-snmp] ok em 21.6s
+[06-apis] ok em 16.7s
+[07-dns] ok em 30.4s
+[08-credenciais-mistas] ok em 18.0s
+[09-escopo] ok em 14.7s
+[10-sequencial] ok em 54.7s
+[11-snmpv3] ok em 8.2s
+[12-carga-conservadora] ok em 67.4s
+[13-determinismo] ok em 33.7s
+[16-api-ui] erro: HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:8765/api/credentials'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500 em Nones
+[14-falha-verificar] ok em 25.2s
+[15-restaurado] ok em 11.8s
