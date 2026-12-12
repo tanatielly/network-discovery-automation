@@ -1,0 +1,181 @@
+{
+  "interface": [
+    {
+      "name": "ethernet-1/1",
+      "neighbor": [
+        {
+          "id": "0C:00:1C:76:EF:02",
+          "first-message": "2026-12-12T02:18:02.540Z (a minute ago)",
+          "last-update": "2026-12-12T02:19:04.194Z (6 seconds ago)",
+          "system-name": "edge-mk2",
+          "system-description": "MikroTik RouterOS 7.16.2 (stable) 2024-11-26 12:09:40 CHR",
+          "chassis-id": "0C:00:1C:76:EF:02",
+          "chassis-id-type": "MAC_ADDRESS",
+          "port-id": "ether4",
+          "port-id-type": "INTERFACE_NAME",
+          "port-description": "ether4",
+          "management-address": [
+            {
+              "address": "10.10.2.1",
+              "type": "IPv4"
+            },
+            {
+              "address": "fe80::e00:bfff:fecc:4903",
+              "type": "IPv6"
+            }
+          ],
+          "capability": [
+            {
+              "name": "MAC_BRIDGE",
+              "enabled": false
+            },
+            {
+              "name": "ROUTER",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ethernet-1/2",
+      "neighbor": [
+        {
+          "id": "1A:05:00:FF:00:00",
+          "first-message": "2026-12-12T02:17:55.816Z (a minute ago)",
+          "last-update": "2026-12-12T02:19:09.427Z (now)",
+          "system-name": "core-srl1",
+          "system-description": "SRLinux-v25.10.5-111-g6fbddec84ef core-srl1 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+          "chassis-id": "1A:05:00:FF:00:00",
+          "chassis-id-type": "MAC_ADDRESS",
+          "port-id": "ethernet-1/2",
+          "port-id-type": "INTERFACE_NAME",
+          "port-description": "to core-srl2 e1-2",
+          "management-address": [
+            {
+              "address": "172.20.20.21",
+              "type": "IPv4"
+            }
+          ],
+          "capability": [
+            {
+              "name": "ROUTER",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ethernet-1/3",
+      "neighbor": [
+        {
+          "id": "AA:C1:AB:DA:C3:CF",
+          "first-message": "2026-12-12T02:18:00.208Z (a minute ago)",
+          "last-update": "2026-12-12T02:19:10.231Z (now)",
+          "system-name": "dist-frr1",
+          "system-description": "Debian GNU/Linux 12 (bookworm) Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64",
+          "chassis-id": "AA:C1:AB:DA:C3:CF",
+          "chassis-id-type": "MAC_ADDRESS",
+          "port-id": "AA:C1:AB:92:97:C0",
+          "port-id-type": "MAC_ADDRESS",
+          "port-description": "eth2",
+          "management-address": [
+            {
+              "address": "172.20.20.31",
+              "type": "IPv4"
+            }
+          ],
+          "capability": [
+            {
+              "name": "MAC_BRIDGE",
+              "enabled": false
+            },
+            {
+              "name": "ROUTER",
+              "enabled": true
+            },
+            {
+              "name": "STATION_ONLY",
+              "enabled": false
+            },
+            {
+              "name": "WLAN_ACCESS_POINT",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ethernet-1/4",
+      "neighbor": [
+        {
+          "id": "AA:C1:AB:FB:2E:F8",
+          "first-message": "2026-12-12T02:17:59.449Z (a minute ago)",
+          "last-update": "2026-12-12T02:19:09.498Z (now)",
+          "system-name": "srv2",
+          "system-description": "Debian GNU/Linux 12 (bookworm) Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64",
+          "chassis-id": "AA:C1:AB:FB:2E:F8",
+          "chassis-id-type": "MAC_ADDRESS",
+          "port-id": "AA:C1:AB:FB:2E:F8",
+          "port-id-type": "MAC_ADDRESS",
+          "port-description": "eth1",
+          "management-address": [
+            {
+              "address": "172.20.20.42",
+              "type": "IPv4"
+            }
+          ],
+          "capability": [
+            {
+              "name": "MAC_BRIDGE",
+              "enabled": false
+            },
+            {
+              "name": "ROUTER",
+              "enabled": false
+            },
+            {
+              "name": "STATION_ONLY",
+              "enabled": true
+            },
+            {
+              "name": "WLAN_ACCESS_POINT",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mgmt0",
+      "neighbor": [
+        {
+          "id": "1A:05:00:FF:00:00",
+          "first-message": "2026-12-12T02:17:55.806Z (a minute ago)",
+          "last-update": "2026-12-12T02:19:09.426Z (now)",
+          "system-name": "core-srl1",
+          "system-description": "SRLinux-v25.10.5-111-g6fbddec84ef core-srl1 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+          "chassis-id": "1A:05:00:FF:00:00",
+          "chassis-id-type": "MAC_ADDRESS",
+          "port-id": "mgmt0",
+          "port-id-type": "INTERFACE_NAME",
+          "port-description": "",
+          "management-address": [
+            {
+              "address": "172.20.20.21",
+              "type": "IPv4"
+            }
+          ],
+          "capability": [
+            {
+              "name": "ROUTER",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
