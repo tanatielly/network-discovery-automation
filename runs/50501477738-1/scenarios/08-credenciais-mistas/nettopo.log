@@ -1,0 +1,13 @@
+2026-12-19 14:59:59,736 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.2 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 14:59:59,736 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.31 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 14:59:59,736 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.12 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 14:59:59,736 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.11 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 14:59:59,736 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.41 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 14:59:59,737 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.42 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 14:59:59,737 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.22 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 14:59:59,737 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.21 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 15:00:01,807 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.2 via snmp-v2c falhou: No SNMP response received before timeout
+2026-12-19 15:00:01,879 DEBUG nettopo.collectors.snmp: SNMP 172.20.20.2 via snmp-v3 falhou: Unknown USM user
+2026-12-19 15:00:07,434 DEBUG nettopo.collectors.snmp: SNMP 10.255.0.1 via snmp-v2c falhou: No SNMP response received before timeout
+2026-12-19 15:00:09,447 DEBUG nettopo.collectors.snmp: SNMP 10.255.0.1 via snmp-errada falhou: No SNMP response received before timeout
+2026-12-19 15:00:11,461 DEBUG nettopo.collectors.snmp: SNMP 10.255.0.1 via snmp-v3 falhou: No SNMP response received before timeout
