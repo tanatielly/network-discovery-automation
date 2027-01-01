@@ -1,0 +1,63 @@
+Interface web em http://127.0.0.1:8765  (API em /docs)
+INFO:     Started server process [27441]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43438 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43444 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43452 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43464 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43478 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43494 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43506 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43510 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43524 - "POST /api/credentials HTTP/1.1" 201 Created
+INFO:     127.0.0.1:43540 - "POST /api/discoveries HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:43556 - "WebSocket /api/discoveries/3b77349778a7/events" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60200 - "GET /api/discoveries/3b77349778a7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60206 - "POST /api/verify HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60218 - "GET /api/discoveries/8b517a838c52 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38266 - "GET /api/discoveries/8b517a838c52 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38276 - "GET /api/discoveries/8b517a838c52 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38286 - "GET /api/discoveries/8b517a838c52 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38296 - "GET /api/discoveries/8b517a838c52 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38308 - "GET /api/inventory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38318 - "GET /api/discoveries/3b77349778a7/export/html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38334 - "GET /api/discoveries/3b77349778a7/export/drawio HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38336 - "GET /api/discoveries/3b77349778a7/export/xlsx HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38344 - "GET /api/discoveries/3b77349778a7/export/md HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38354 - "GET /api/discoveries/3b77349778a7/export/json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38368 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38368 - "GET /assets/viewer.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38378 - "GET /assets/viewer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38372 - "GET /static/ui.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38392 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38376 - "GET /assets/topoview.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38392 - "GET /api/discoveries HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38392 - "GET /api/discoveries/3b77349778a7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38392 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38392 - "GET /api/discoveries/3b77349778a7/view HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38394 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38394 - "GET /assets/viewer.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38400 - "GET /static/ui.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38414 - "GET /assets/viewer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38424 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38402 - "GET /assets/topoview.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38402 - "GET /api/discoveries HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38402 - "GET /api/inventory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38424 - "GET /api/inventory/events?limit=30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38424 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38440 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38440 - "GET /assets/viewer.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38442 - "GET /static/ui.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "GET /assets/viewer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38454 - "GET /assets/topoview.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38454 - "GET /api/discoveries HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38454 - "GET /api/credentials HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38454 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [27441]
